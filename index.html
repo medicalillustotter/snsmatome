@@ -345,3 +345,219 @@
       border-color: #0284c7;
     }
     body[data-theme="3"] .answer-panel {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    /* ===== 4: 黄色グラデーション ===== */
+    body[data-theme="4"] .top-bar,
+    body[data-theme="4"] .bottom-bar {
+      background: linear-gradient(90deg, #fef08a 0%, #facc15 50%, #ca8a04 100%);
+    }
+    body[data-theme="4"] .top-tab,
+    body[data-theme="4"] .correct-answer-pill,
+    body[data-theme="4"] .next-btn {
+      background-color: #ca8a04;
+    }
+    body[data-theme="4"] .progress-text,
+    body[data-theme="4"] .sns-link-btn,
+    body[data-theme="4"] .score-circle {
+      color: #ca8a04;
+      border-color: #ca8a04;
+    }
+    body[data-theme="4"] .answer-panel {
+      background: #fefce8;
+      border-color: #fef08a;
+    }
+
+    /* ===== 5: 緑グラデーション ===== */
+    body[data-theme="5"] .top-bar,
+    body[data-theme="5"] .bottom-bar {
+      background: linear-gradient(90deg, #bbf7d0 0%, #4ade80 50%, #16a34a 100%);
+    }
+    body[data-theme="5"] .top-tab,
+    body[data-theme="5"] .correct-answer-pill,
+    body[data-theme="5"] .next-btn {
+      background-color: #16a34a;
+    }
+    body[data-theme="5"] .progress-text,
+    body[data-theme="5"] .sns-link-btn,
+    body[data-theme="5"] .score-circle {
+      color: #16a34a;
+      border-color: #16a34a;
+    }
+    body[data-theme="5"] .answer-panel {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .utility-controls {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .util-btn {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    body.screenshot-mode .choice-buttons,
+    body.screenshot-mode .progress-text,
+    body.screenshot-mode .next-btn {
+      display: none !important;
+    }
+  </style>
+</head>
+<body data-theme="1">
+
+  <div class="phone-frame" id="app-frame">
+    <div class="top-decoration">
+      <div class="top-bar"></div>
+      <div class="top-tab-row">
+        <div class="top-tab">
+          <span id="q-number">Q.1</span>
+          <span class="category-badge" id="q-category">No.1</span>
+        </div>
+        <div class="progress-text" id="progress-text">1 / 10</div>
+      </div>
+    </div>
+
+    <div class="content-area" id="quiz-container">
+      <div id="loading-msg" style="text-align:center; color:#666; font-size:14px;">問題を読み込み中...</div>
+
+      <div id="question-view" style="display:none; flex-direction:column; gap:14px;">
+        <img id="q-image" class="quiz-image" alt="問題画像" />
+        <div class="question-box" id="q-text"></div>
+
+        <div class="choice-buttons" id="choice-buttons">
+          <button class="btn-choice btn-maru" onclick="checkAnswer('〇')">〇<span>正しい</span></button>
+          <button class="btn-choice btn-batsu" onclick="checkAnswer('×')">×<span>誤り</span></button>
+        </div>
+
+        <div class="answer-panel" id="answer-panel">
+          <div class="judge-header">
+            <span id="judge-mark"></span>
+            <span class="correct-answer-pill" id="correct-pill"></span>
+          </div>
+          <img id="exp-image" class="quiz-image" alt="解説画像" />
+          <div class="explanation-text" id="exp-text"></div>
+          <a id="sns-link" class="sns-link-btn" target="_blank" rel="noopener noreferrer"></a>
+          <button class="next-btn" id="next-btn" onclick="nextQuestion()">次の問題へ →</button>
+        </div>
+      </div>
+
+      <div class="result-screen" id="result-view">
+        <h2 style="font-size:20px;">今週の復習テスト 結果</h2>
+        <div class="score-circle">
+          <div class="score-num" id="final-score">0</div>
+          <div class="score-total" id="final-total">/ 10 問正解</div>
+        </div>
+        <div class="review-list" id="review-list"></div>
+        <button class="next-btn" style="width:100%;" onclick="restartQuiz()">もう一度挑戦する</button>
+      </div>
+    </div>
+
+    <div class="bottom-bar"></div>
+  </div>
+
+  <div class="utility-controls">
+    <button class="util-btn" onclick="toggleScreenshotMode()">📸 SNS投稿用スクショモード切替</button>
+  </div>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRG98NA_1wdL3F_lt-xuw381p0jfatVqz1iyO1PgT_idah02A4qTkdxUeoJkYqzYZ_pgS7qcFH5M_34/pub?output=csv";
+
+    const FALLBACK_DATA = [
+      { num: "Q.1", code: "1", cat: "No.1", q: "高強度の負荷と低強度の負荷を交互に行う運動をランプ負荷という。", ans: "×", exp: "それはインターバルトレーニングです。ランプ負荷は時間経過とともに一定の割合で負荷を漸増させる方法です。", qImg: "", expImg: "", snsUrl: "", snsLabel: "SNS投稿を見る" },
+      { num: "Q.2", code: "2", cat: "No.2", q: "平面関節は一軸性関節に分類される。", ans: "×", exp: "平面関節は多軸性関節（または無軸性関節）に分類されます。", qImg: "", expImg: "", snsUrl: "", snsLabel: "SNS投稿を見る" }
+    ];
+
+    let quizList = [];
+    let currentIndex = 0;
+    let score = 0;
+    let userHistory = [];
+
+    function toHalfNum(val) {
+      return String(val || "")
+        .trim()
+        .replace(/[１-５]/g, function(ch) {
+          return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
+        });
+    }
+
+    function normalizeCode(rawVal) {
+      const s = toHalfNum(rawVal);
+      return ["1", "2", "3", "4", "5"].includes(s) ? s : "default";
+    }
+
+    function applyTheme(code) {
+      document.body.setAttribute("data-theme", normalizeCode(code));
+    }
+
+    function formatImageUrl(url) {
+      if (!url) return "";
+      const trimmed = String(url).trim();
+      const driveMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (trimmed.includes("drive.google.com") && driveMatch) {
+        return "https://lh3.googleusercontent.com/d/" + driveMatch[1];
+      }
+      return trimmed;
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let col = "";
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (c === '"' && next === '"') {
+            col += '"';
+            i++;
+          } else if (c === '"') {
+            inQuotes = false;
+          } else {
+            col += c;
+          }
+        } else {
+          if (c === '"') {
+            inQuotes = true;
+          } else if (c === ',') {
+            row.push(col);
+            col = "";
+          } else if (c === '\r' && next === '\n') {
+            row.push(col);
+            rows.push(row);
+            row = [];
+            col = "";
+            i++;
+          } else if (c === '\n') {
+            row.push(col);
+            rows.push(row);
+            row = [];
+            col = "";
+          } else {
+            col += c;
+          }
+        }
+      }
+      if (col !== "" || row.length > 0) {
+        row.push(col);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    async function initQuiz() {
+      const loadingEl = document.getElementById("loading-msg");
+      const questionView = document.getElementById("question-view");
+      try {
+        const res = await fetch(CSV_URL);
