@@ -6,13 +6,63 @@
   <title>今週のSNS復習 〇×クイズ10問</title>
   <style>
     :root {
-      --orange-main: #ea621d;
-      --orange-grad: linear-gradient(90deg, #fbd7be 0%, #f49556 50%, #eb5a00 100%);
+      /* デフォルト（オレンジ） */
+      --theme-main: #ea621d;
+      --theme-grad: linear-gradient(90deg, #fbd7be 0%, #f49556 50%, #eb5a00 100%);
+      --theme-panel-bg: #fff8f3;
+      --theme-panel-border: #fbd7be;
+      --theme-hover-bg: #fff1e6;
+
       --bg-outer: #e5e7eb;
       --text-main: #222222;
       --text-sub: #555555;
       --blue-btn: #2563eb;
       --red-btn: #dc2626;
+    }
+
+    /* 1: グレーグラデーション */
+    body[data-theme="1"] {
+      --theme-main: #4b5563;
+      --theme-grad: linear-gradient(90deg, #e5e7eb 0%, #9ca3af 50%, #4b5563 100%);
+      --theme-panel-bg: #f9fafb;
+      --theme-panel-border: #d1d5db;
+      --theme-hover-bg: #f3f4f6;
+    }
+
+    /* 2: 赤グラデーション */
+    body[data-theme="2"] {
+      --theme-main: #dc2626;
+      --theme-grad: linear-gradient(90deg, #fecaca 0%, #f87171 50%, #dc2626 100%);
+      --theme-panel-bg: #fef2f2;
+      --theme-panel-border: #fecaca;
+      --theme-hover-bg: #fee2e2;
+    }
+
+    /* 3: 水色グラデーション */
+    body[data-theme="3"] {
+      --theme-main: #0284c7;
+      --theme-grad: linear-gradient(90deg, #bae6fd 0%, #38bdf8 50%, #0284c7 100%);
+      --theme-panel-bg: #f0f9ff;
+      --theme-panel-border: #bae6fd;
+      --theme-hover-bg: #e0f2fe;
+    }
+
+    /* 4: 黄色グラデーション */
+    body[data-theme="4"] {
+      --theme-main: #ca8a04;
+      --theme-grad: linear-gradient(90deg, #fef08a 0%, #facc15 50%, #eab308 100%);
+      --theme-panel-bg: #fefce8;
+      --theme-panel-border: #fef08a;
+      --theme-hover-bg: #fef9c3;
+    }
+
+    /* 5: 緑グラデーション */
+    body[data-theme="5"] {
+      --theme-main: #16a34a;
+      --theme-grad: linear-gradient(90deg, #bbf7d0 0%, #4ade80 50%, #16a34a 100%);
+      --theme-panel-bg: #f0fdf4;
+      --theme-panel-border: #bbf7d0;
+      --theme-hover-bg: #dcfce7;
     }
 
     * {
@@ -48,7 +98,7 @@
       overflow: hidden;
     }
 
-    /* 上部のオレンジグラデーション帯＆左上の角丸タブ */
+    /* 上部のグラデーション帯＆左上の角丸タブ */
     .top-decoration {
       position: relative;
       width: 100%;
@@ -58,7 +108,8 @@
     .top-bar {
       height: 18px;
       width: 100%;
-      background: var(--orange-grad);
+      background: var(--theme-grad);
+      transition: background 0.2s ease;
     }
 
     .top-tab-row {
@@ -69,7 +120,7 @@
     }
 
     .top-tab {
-      background-color: var(--orange-main);
+      background-color: var(--theme-main);
       color: #ffffff;
       font-weight: bold;
       font-size: 15px;
@@ -80,10 +131,11 @@
       align-items: center;
       gap: 8px;
       min-height: 34px;
+      transition: background-color 0.2s ease;
     }
 
     .category-badge {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 12px;
@@ -92,7 +144,7 @@
     .progress-text {
       font-size: 13px;
       font-weight: bold;
-      color: var(--orange-main);
+      color: var(--theme-main);
     }
 
     /* メインコンテンツ領域 */
@@ -178,8 +230,8 @@
       display: none;
       flex-direction: column;
       gap: 10px;
-      background: #fff8f3;
-      border: 2px solid #fbd7be;
+      background: var(--theme-panel-bg);
+      border: 2px solid var(--theme-panel-border);
       border-radius: 12px;
       padding: 14px;
       animation: fadeIn 0.2s ease;
@@ -202,7 +254,7 @@
     .judge-wrong { color: #dc2626; }
 
     .correct-answer-pill {
-      background: var(--orange-main);
+      background: var(--theme-main);
       color: #fff;
       font-size: 13px;
       padding: 2px 10px;
@@ -221,8 +273,8 @@
       justify-content: center;
       gap: 6px;
       background: #ffffff;
-      border: 1.5px solid var(--orange-main);
-      color: var(--orange-main);
+      border: 1.5px solid var(--theme-main);
+      color: var(--theme-main);
       text-decoration: none;
       font-weight: 700;
       font-size: 13.5px;
@@ -232,11 +284,11 @@
     }
 
     .sns-link-btn:hover {
-      background: #fff1e6;
+      background: var(--theme-hover-bg);
     }
 
     .next-btn {
-      background: var(--orange-main);
+      background: var(--theme-main);
       color: #ffffff;
       border: none;
       border-radius: 10px;
@@ -245,6 +297,7 @@
       font-weight: 700;
       cursor: pointer;
       margin-top: 2px;
+      transition: background-color 0.2s ease;
     }
 
     .next-btn:hover {
@@ -264,12 +317,12 @@
       width: 130px;
       height: 130px;
       border-radius: 50%;
-      border: 6px solid var(--orange-main);
+      border: 6px solid var(--theme-main);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: var(--orange-main);
+      color: var(--theme-main);
     }
 
     .score-num {
@@ -302,12 +355,13 @@
       gap: 8px;
     }
 
-    /* 下部のオレンジグラデーション帯 */
+    /* 下部のグラデーション帯 */
     .bottom-bar {
       height: 24px;
       width: 100%;
-      background: var(--orange-grad);
+      background: var(--theme-grad);
       flex-shrink: 0;
+      transition: background 0.2s ease;
     }
 
     /* SNS投稿スクショ用コントロール（枠外） */
@@ -327,7 +381,7 @@
       cursor: pointer;
     }
 
-    /* スクショモード（UIボタンを隠して純粋な問題スライドにする） */
+    /* スクショモード */
     body.screenshot-mode .choice-buttons,
     body.screenshot-mode .progress-text,
     body.screenshot-mode .next-btn {
@@ -335,7 +389,7 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="default">
 
   <div class="phone-frame" id="app-frame">
     <!-- 上部デザイン -->
@@ -399,9 +453,8 @@
   <script>
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRG98NA_1wdL3F_lt-xuw381p0jfatVqz1iyO1PgT_idah02A4qTkdxUeoJkYqzYZ_pgS7qcFH5M_34/pub?output=csv";
 
-    // 読み込み失敗時の予備データ
     const FALLBACK_DATA = [
-      { num: "Q.1", cat: "運動学", q: "高強度の負荷と低強度の負荷を交互に行う運動をランプ負荷という。", ans: "×", exp: "それはインターバルトレーニングです。ランプ負荷は時間経過とともに一定の割合で負荷を漸増させる方法です。", qImg: "", expImg: "", snsUrl: "", snsLabel: "SNS投稿を見る" }
+      { num: "Q.1", code: "1", cat: "1", q: "高強度の負荷と低強度の負荷を交互に行う運動をランプ負荷という。", ans: "×", exp: "それはインターバルトレーニングです。ランプ負荷は時間経過とともに一定の割合で負荷を漸増させる方法です。", qImg: "", expImg: "", snsUrl: "", snsLabel: "SNS投稿を見る" }
     ];
 
     let quizList = [];
@@ -409,7 +462,16 @@
     let score = 0;
     let userHistory = [];
 
-    // Googleドライブの共有URLを直接表示可能な画像URLに自動変換
+    // B列の値を正規化（全角数字対応）
+    function normalizeCode(rawVal) {
+      const s = (rawVal || "").trim().replace(/[１-５]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+      return ["1", "2", "3", "4", "5"].includes(s) ? s : "default";
+    }
+
+    function applyTheme(code) {
+      document.body.setAttribute("data-theme", normalizeCode(code));
+    }
+
     function formatImageUrl(url) {
       if (!url) return "";
       const trimmed = url.trim();
@@ -420,7 +482,6 @@
       return trimmed;
     }
 
-    // カンマや改行を含むCSVを正しくパースする関数
     function parseCSV(text) {
       const rows = [];
       let row = [], col = "", inQuotes = false;
@@ -444,25 +505,27 @@
 
     async function initQuiz() {
       try {
-        // キャッシュ防止のためタイムスタンプを付与して最新CSVを取得
         const fetchUrl = `${CSV_URL}&t=${Date.now()}`;
         const res = await fetch(fetchUrl);
         const csvText = await res.text();
         const rows = parseCSV(csvText);
-        // 1行目はヘッダーなのでスキップ
         quizList = rows.slice(1)
           .filter(r => r[2] && r[2].trim() !== "")
-          .map((r, idx) => ({
-            num: (r[0] || `Q.${idx + 1}`).trim(),
-            cat: (r[1] || "復習クイズ").trim(),
-            q: (r[2] || "").trim(),
-            ans: (r[3] || "").trim().replace("○", "〇").replace("✕", "×"),
-            exp: (r[4] || "").trim(),
-            qImg: formatImageUrl(r[5]),
-            expImg: formatImageUrl(r[6]),
-            snsUrl: (r[7] || "").trim(),
-            snsLabel: (r[8] || "元のSNS投稿で復習する").trim()
-          }));
+          .map((r, idx) => {
+            const rawB = (r[1] || "").trim();
+            return {
+              num: (r[0] || `Q.${idx + 1}`).trim(),
+              code: normalizeCode(rawB),
+              cat: rawB ? `No.${rawB}` : "復習クイズ",
+              q: (r[2] || "").trim(),
+              ans: (r[3] || "").trim().replace("○", "〇").replace("✕", "×"),
+              exp: (r[4] || "").trim(),
+              qImg: formatImageUrl(r[5]),
+              expImg: formatImageUrl(r[6]),
+              snsUrl: (r[7] || "").trim(),
+              snsLabel: (r[8] || "元のSNS投稿で復習する").trim()
+            };
+          });
 
         if (quizList.length === 0) {
           quizList = FALLBACK_DATA;
@@ -479,6 +542,7 @@
 
     function renderQuestion() {
       const item = quizList[currentIndex];
+      applyTheme(item.code);
       document.getElementById("q-number").textContent = item.num;
       document.getElementById("q-category").textContent = item.cat;
       document.getElementById("progress-text").textContent = `${currentIndex + 1} / ${quizList.length}`;
@@ -487,106 +551,4 @@
       const qImgEl = document.getElementById("q-image");
       if (item.qImg) {
         qImgEl.src = item.qImg;
-        qImgEl.style.display = "block";
-      } else {
-        qImgEl.style.display = "none";
-      }
-
-      document.getElementById("choice-buttons").style.display = "grid";
-      document.getElementById("answer-panel").style.display = "none";
-    }
-
-    function checkAnswer(userChoice) {
-      const item = quizList[currentIndex];
-      const isCorrect = userChoice === item.ans;
-      if (isCorrect) score++;
-
-      userHistory.push({
-        num: item.num,
-        q: item.q,
-        isCorrect: isCorrect,
-        ans: item.ans
-      });
-
-      document.getElementById("choice-buttons").style.display = "none";
-      const panel = document.getElementById("answer-panel");
-      panel.style.display = "flex";
-
-      const judgeEl = document.getElementById("judge-mark");
-      if (isCorrect) {
-        judgeEl.textContent = "🎉 正解！";
-        judgeEl.className = "judge-correct";
-      } else {
-        judgeEl.textContent = "💦 不正解…";
-        judgeEl.className = "judge-wrong";
-      }
-
-      document.getElementById("correct-pill").textContent = `正解：${item.ans}`;
-      document.getElementById("exp-text").textContent = item.exp;
-
-      const expImgEl = document.getElementById("exp-image");
-      if (item.expImg) {
-        expImgEl.src = item.expImg;
-        expImgEl.style.display = "block";
-      } else {
-        expImgEl.style.display = "none";
-      }
-
-      const snsBtn = document.getElementById("sns-link");
-      if (item.snsUrl) {
-        snsBtn.href = item.snsUrl;
-        snsBtn.textContent = `🔗 ${item.snsLabel}`;
-        snsBtn.style.display = "flex";
-      } else {
-        snsBtn.style.display = "none";
-      }
-
-      const nextBtn = document.getElementById("next-btn");
-      nextBtn.textContent = (currentIndex === quizList.length - 1) ? "結果を見る →" : "次の問題へ →";
-    }
-
-    function nextQuestion() {
-      currentIndex++;
-      if (currentIndex < quizList.length) {
-        renderQuestion();
-      } else {
-        showResult();
-      }
-    }
-
-    function showResult() {
-      document.getElementById("question-view").style.display = "none";
-      document.getElementById("result-view").style.display = "flex";
-      document.getElementById("q-number").textContent = "RESULT";
-      document.getElementById("q-category").textContent = "結果発表";
-      document.getElementById("final-score").textContent = score;
-      document.getElementById("final-total").textContent = `/ ${quizList.length} 問正解`;
-
-      const listEl = document.getElementById("review-list");
-      listEl.innerHTML = userHistory.map(h => `
-        <div class="review-item">
-          <span><strong>${h.num}</strong> ${h.q.slice(0, 22)}…</span>
-          <span style="font-weight:bold; color:${h.isCorrect ? '#16a34a' : '#dc2626'};">
-            ${h.isCorrect ? '〇' : '×'}（正:${h.ans}）
-          </span>
-        </div>
-      `).join("");
-    }
-
-    function restartQuiz() {
-      currentIndex = 0;
-      score = 0;
-      userHistory = [];
-      document.getElementById("result-view").style.display = "none";
-      document.getElementById("question-view").style.display = "flex";
-      renderQuestion();
-    }
-
-    function toggleScreenshotMode() {
-      document.body.classList.toggle("screenshot-mode");
-    }
-
-    initQuiz();
-  </script>
-</body>
-</html>
+        qImg
